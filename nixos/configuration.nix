@@ -55,7 +55,8 @@
 
 		# File managers
 		# FOR DOLPHIN TO WORK:
-		kdePackages.dolphin # This is the actual dolphin package
+		# kdePackages.dolphin # This is the actual dolphin package
+		nemo
 		yazi
 		# YAZI DEPENDENCIES # didnt work idk
 		#ueberzugpp          # Overlay image rendering engine for Alacritty
@@ -69,11 +70,12 @@
 		neovim
 		micro
 		zed-editor
-		#vscode
+		vscode
 		obsidian
 
 
 		# Utility
+		lact
 		fw-ectool # frmwk laptop
 		brightnessctl
 		popsicle # flashing usb
@@ -82,6 +84,7 @@
 		unrar #rar files
 		#solaar # for mouse
 		piper
+		evince
 
 
 		xwayland-satellite # for steam to work
@@ -91,9 +94,9 @@
 
 
 		# Development
-		#android-studio
-		#android-tools
-		#flutter
+		android-studio
+		android-tools
+		flutter
 	  	jdk17 # appernatly version 17 is goated idk? Java.
 		gh
 		nodejs # obviously need this
@@ -112,6 +115,8 @@
 		cool-retro-term
 		uv # Python package manager
 		godot
+		ngrok
+		stdenv.cc.cc.lib
 		# starship # shell prompt
 		#quickshell
 		#qt6.qtdeclarative # LSP doesn't work with zed for some reason
@@ -133,21 +138,28 @@
 		# Players (music/video)
 		spotatui
 		mpv
+		spotify
 
 
-		# Social media (discord)
+		# Social media
 		#discordo
 		#abaddon
-		dissent
+		# dissent
+		# discord-canary
 		discord-ptb # proprietary garbage
 		#webcord
-		#legcord
+        # (discord.override {
+        #     # withOpenASAR = true; # can do this here too
+        #     withVencord = true;
+        # })
+		# vencord
+		# legcord
 		#betterdiscordctl
 	];
-
+	
 	services.ratbagd.enable = true; # For mouse
 
-	
+	programs.coolercontrol.enable = true;
 	# programs.starship.enable = true;
 
 
@@ -162,17 +174,48 @@
 
 
 
+	# networking.hosts = {
+ #        "0.0.0.0" = [
+ #        "youtube.com"
+ #        "www.youtube.com"
+ #        "m.youtube.com"
+ #        "youtu.be"
+ #        "youtube-nocookie.com"
+ #        "www.youtube-nocookie.com"
+ #        "googlevideo.com"
+ #        "ytimg.com"
+ #        ];
+	# };
+
+	# SLop to see graphics card
+	systemd.packages = with pkgs; [ lact ];
+	systemd.services.lactd.wantedBy = [ "multi-user.target" ];
+	boot.kernelParams = [
+        # "pcie_aspm=off" 
+        # "amdgpu.noretry=0"
+        # "amdgpu.runpm=0"					
+        # "pci=noaer"
+        "amdgpu.ppfeaturemask=0xffffffff"
+	];
+	
+
 	hardware.graphics = {
 	  enable = true;
 	  enable32Bit = true;
 	};
-    services.ollama = {
+	services.ollama = {
         enable = true;
+        package = pkgs.ollama-rocm;
+        rocmOverrideGfx = "10.3.0";
         loadModels = [
             "moondream"
-            # tinyllama?
             "minicpm-v"
+            "qwen2.5vl:3b"
+            "gemma3:12b"
         ];
+        environmentVariables = {
+            OLLAMA_FLASH_ATTENTION = "0";
+        };
     };
 	# ssh / scp
 	services.openssh.enable = true;
@@ -327,7 +370,14 @@
 
 	hardware.logitech.wireless.enable = true;
 
-	programs.nix-ld.enable = true; # to run unpatches binaries
+	programs.nix-ld = {
+	    enable = true;
+        libraries = with pkgs; [
+            stdenv.cc.cc.lib
+            zlib
+        ];
+	};
+	
 	programs.mango.enable = true;
 	programs.mango.package = inputs.mangowm.packages.${pkgs.system}.default;
 
@@ -340,8 +390,7 @@
 #	systemd.services.framework-led-off = {
 #		description = "Turn off Framework 13 power LED";
 #		wantedBy = [ "multi-user.target" "post-resume.target" ];
-#		after = [ "multi-user.target" "post-resume.target" ];
-#		serviceConfig = {
+#		after = [ "multi-user.target" "post-resume.target" ]; 
 #			Type = "oneshot";
 #			ExecStart = "${pkgs.fw-ectool}/bin/ectool led power off";
 #		};

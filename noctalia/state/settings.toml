@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [audio]
 enable_sounds = false
@@ -160,13 +160,43 @@ widget_order = [
     "lockscreen-login-box@DP-2",
     "lockscreen-login-box@DP-3",
     "lockscreen-login-box@WL-1",
-    "lockscreen-login-box@eDP-1"
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-1"
 ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
     box_height = 196.0
@@ -191,6 +221,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -218,6 +249,35 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -225,11 +285,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
     box_height = 196.0
     box_width = 720.0
-    cx = 351.5
-    cy = 778.0
+    cx = 640.0
+    cy = 1167.0
     output = "WL-1"
-    placement_height = 960.0
-    placement_width = 703.0
+    placement_height = 1440.0
+    placement_width = 1280.0
     rotation = 0.0
     type = "login_box"
 
@@ -245,6 +305,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -272,12 +333,12 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
 
 [nightlight]
-enabled = true
 temperature_night = 3200
 
 [notification]
@@ -332,13 +393,19 @@ transition_duration = 2000
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/linde/dotfiles/wallpapers/frieren purple.jpg"
+    path = "/home/linde/dotfiles/wallpapers/frieren fern stairs.jpg"
 
     [wallpaper.last]
-    path = "/home/linde/dotfiles/wallpapers/frieren purple.jpg"
+    path = "/home/linde/dotfiles/wallpapers/frieren fern stairs.jpg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/linde/dotfiles/wallpapers/frieren fern stairs.jpg"
 
     [wallpaper.monitors.DP-3]
     path = "/home/linde/dotfiles/wallpapers/frieren purple.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/linde/dotfiles/wallpapers/frieren fern stairs.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/linde/dotfiles/wallpapers/frieren fern stairs.jpg"

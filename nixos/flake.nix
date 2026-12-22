@@ -34,7 +34,7 @@
       modules = [
 		# nixos can't use ~/ for home dir
         ./configuration.nix
-        nixos-hardware.nixosModules.framework-13-7040-amd
+        # nixos-hardware.nixosModules.framework-13-7040-amd
         qylock.nixosModules.default
 
 		home-manager.nixosModules.home-manager {
