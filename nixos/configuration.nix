@@ -84,7 +84,9 @@
 		unrar #rar files
 		#solaar # for mouse
 		piper
+
 		evince
+		krita
 
 
 		xwayland-satellite # for steam to work
@@ -387,14 +389,15 @@
 	'';
 
 	# SYSTEMD SERVICES!!!
-#	systemd.services.framework-led-off = {
-#		description = "Turn off Framework 13 power LED";
-#		wantedBy = [ "multi-user.target" "post-resume.target" ];
-#		after = [ "multi-user.target" "post-resume.target" ]; 
-#			Type = "oneshot";
-#			ExecStart = "${pkgs.fw-ectool}/bin/ectool led power off";
-#		};
-#	};
+	systemd.services.framework-led-off = {
+		description = "Turn off Framework 13 power LED";
+		wantedBy = [ "multi-user.target" "post-resume.target" ];
+		after = [ "multi-user.target" "post-resume.target" ];
+		serviceConfig = {
+			Type = "oneshot";
+			ExecStart = "${pkgs.fw-ectool}/bin/ectool led power off";
+		};
+	};
 
 	systemd.user.services.openrgb = {
 		unitConfig = {
