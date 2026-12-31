@@ -75,6 +75,7 @@
 
 
 		# Utility
+		unigine-superposition
 		lact
 		fw-ectool # frmwk laptop
 		brightnessctl
@@ -136,9 +137,9 @@
 
 
 		# Players (music/video)
-		spotatui
+		# spotatui
 		mpv
-		spotify
+		# spotify
 
 
 		# Social media
